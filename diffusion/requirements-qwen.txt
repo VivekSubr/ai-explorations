@@ -1,0 +1,7 @@
+# Qwen-Image-2.1 runtime (Linux, NVIDIA CUDA). Install with `make setup-qwen`.
+# QwenImage21Pipeline is only in diffusers built from source; see models/Qwen-Image-2.1/README.md.
+torch>=2.4.0
+transformers>=5.17
+diffusers @ git+https://github.com/huggingface/diffusers
+accelerate
+pillow

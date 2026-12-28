@@ -1,8 +1,12 @@
+# Local runtime for .venv (WSL Linux or Windows). DirectML reaches the AMD GPU from both.
+# The CPU-only PyTorch build avoids several GB of NVIDIA CUDA libraries on Linux.
+--extra-index-url https://download.pytorch.org/whl/cpu
 accelerate==1.14.0
 diffusers==0.31.0
 imageio[ffmpeg]==2.37.3
 numpy==2.5.1
-onnxruntime-directml==1.24.4
+onnxruntime-directml==1.24.4; sys_platform == "win32"
+onnxruntime==1.24.4; sys_platform != "win32"
 optimum==2.2.0
 pillow==12.3.0
 torch==2.4.1

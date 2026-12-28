@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="874" viewBox="0 0 1280 874" role="img" aria-labelledby="title desc">
+<title id="title">Diffusion generation architecture</title>
+<desc id="desc">Entry points build a job; an executor decides where it runs; the worker runs the model adapter in that model's Python runtime.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#57606a"/></marker>
+<style>
+.h{font:700 22px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#1f2328} .s{font:14px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#59636e}
+.t{font:600 15px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#1f2328} .b{font:12px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#3d444d}
+.m{font:12px 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;fill:#1f2328} .band{font:700 12px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#59636e;letter-spacing:.08em}
+.badge{font:600 11px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#fff} .w{font:600 14px 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;fill:#fff} .wb{font:12.5px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#d0d7de}
+.lbl{font:italic 12px 'Segoe UI', system-ui, -apple-system, sans-serif;fill:#57606a}
+</style>
+</defs>
+<rect width="1280" height="874" fill="#ffffff"/>
+<text x="40" y="42" class="h" text-anchor="start">Diffusion generation architecture</text>
+<text x="40" y="66" class="s" text-anchor="start">A job says what to make. An executor decides where it runs. A model adapter decides how.</text>
+<text x="40" y="96" class="band" text-anchor="start">ENTRY POINTS</text>
+<line x1="40" y1="103" x2="1240" y2="103" stroke="#d0d7de"/>
+<rect x="40" y="110" width="280" height="86" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="54" y="134" class="t" text-anchor="start">Makefile</text>
+<text x="54" y="154" class="b" text-anchor="start">make text2img · example</text>
+<text x="54" y="170" class="b" text-anchor="start">make video-example · video-check</text>
+<text x="54" y="186" class="b" text-anchor="start">make models · unit-test</text>
+<rect x="346" y="110" width="280" height="86" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="360" y="134" class="t" text-anchor="start">Script wrappers</text>
+<text x="360" y="154" class="b" text-anchor="start">text2img.py · img2img.py</text>
+<text x="360" y="170" class="b" text-anchor="start">example.py · text2video.py</text>
+<text x="360" y="186" class="b" text-anchor="start">same flags, run in this Python</text>
+<rect x="652" y="110" width="280" height="86" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="666" y="134" class="t" text-anchor="start">Unified CLI</text>
+<text x="666" y="154" class="m" text-anchor="start">python -m gen run TASK --model ID</text>
+<text x="666" y="170" class="b" text-anchor="start">--on local | ssh:HOST · --set KEY=VALUE</text>
+<rect x="958" y="110" width="282" height="86" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="972" y="134" class="t" text-anchor="start">E2E connector</text>
+<text x="972" y="154" class="m" text-anchor="start">cloud/e2e/e2e.py</text>
+<text x="972" y="170" class="b" text-anchor="start">text2img · img2img · video --model ID</text>
+<text x="972" y="186" class="b" text-anchor="start">back-compatible flags</text>
+<path d="M320 153 H344" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="332" y="146" class="lbl" text-anchor="middle">calls</text>
+<rect x="380" y="230" width="520" height="84" rx="10" fill="#fff7e6" stroke="#d97706" stroke-width="1.5"/>
+<text x="640.0" y="254" class="t" text-anchor="middle">Job  →  job.json   (gen/jobs.py)</text>
+<text x="640.0" y="274" class="m" text-anchor="middle">task · model · prompt · input · params · options · output</text>
+<text x="640.0" y="290" class="b" text-anchor="middle">what to generate, with no device, machine, or weights path</text>
+<path d="M486 196 V228" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M792 196 V228" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1099 196 V272 H902" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="40" y="346" class="band" text-anchor="start">WHERE — EXECUTORS</text>
+<line x1="40" y1="353" x2="1240" y2="353" stroke="#d0d7de"/>
+<path d="M600 314 V334 H430 V358" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M680 314 V334 H850 V358" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="520" y="330" class="lbl" text-anchor="middle">--on local</text>
+<text x="770" y="330" class="lbl" text-anchor="middle">--on ssh:HOST · e2e.py</text>
+<rect x="240" y="360" width="380" height="124" rx="10" fill="#e7f3ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="254" y="384" class="t" text-anchor="start">LocalExecutor</text>
+<text x="254" y="404" class="b" text-anchor="start">picks the model's first runtime set up here</text>
+<text x="254" y="420" class="b" text-anchor="start">same Python → runs the job in-process</text>
+<text x="254" y="436" class="b" text-anchor="start">otherwise runs the worker in that venv</text>
+<text x="254" y="452" class="b" text-anchor="start">(.venv: DirectML on the AMD GPU via /dev/dxg)</text>
+<text x="254" y="468" class="b" text-anchor="start">refuses cloud-only models without --allow-heavy</text>
+<rect x="660" y="360" width="380" height="124" rx="10" fill="#e7f3ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="674" y="384" class="t" text-anchor="start">SSHExecutor  (E2E or any GPU host)</text>
+<text x="674" y="404" class="b" text-anchor="start">mktemp /tmp/gen-job.* on the host</text>
+<text x="674" y="420" class="b" text-anchor="start">scp job.json + input, then a CUDA check</text>
+<text x="674" y="436" class="b" text-anchor="start">run the worker in the model's remote runtime</text>
+<text x="674" y="452" class="b" text-anchor="start">scp the output back, then remove the temp dir</text>
+<text x="674" y="468" class="b" text-anchor="start">strict host keys · no agent forwarding</text>
+<path d="M380 196 V214 H205 V531 H238" fill="none" stroke="#57606a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="198" y="380" class="lbl" text-anchor="end">in-process</text>
+<text x="198" y="396" class="lbl" text-anchor="end">(wrappers)</text>
+<path d="M430 484 V508" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M850 484 V508" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="858" y="500" class="lbl" text-anchor="start">on the host</text>
+<rect x="240" y="510" width="800" height="48" rx="10" fill="#1f2328"/>
+<text x="640" y="530" class="w" text-anchor="middle">python -m gen.worker job.json --out-dir DIR</text>
+<text x="640" y="549" class="wb" text-anchor="middle">the only contract between executors and adapters · exit 2 = invalid job</text>
+<text x="40" y="574" class="band" text-anchor="start">HOW — REGISTRY AND ADAPTERS</text>
+<line x1="40" y1="581" x2="1240" y2="581" stroke="#d0d7de"/>
+<path d="M320 558 V592 H145 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="232" y="607" class="lbl" text-anchor="middle">looks up</text>
+<rect x="40" y="620" width="210" height="146" rx="10" fill="#f3f0ff" stroke="#8250df" stroke-width="1.5"/>
+<text x="54" y="644" class="t" text-anchor="start">models.json</text>
+<text x="54" y="664" class="b" text-anchor="start">model id → adapter</text>
+<text x="54" y="680" class="b" text-anchor="start">tasks · runtimes · weights</text>
+<text x="54" y="696" class="b" text-anchor="start">defaults · options</text>
+<text x="54" y="712" class="b" text-anchor="start">cloud_only flag</text>
+<text x="54" y="728" class="b" text-anchor="start">runtime → Python path</text>
+<text x="54" y="744" class="b" text-anchor="start">GEN_PYTHON_&lt;NAME&gt; override</text>
+<path d="M640 558 V592 H362 M640 592 H1138" fill="none" stroke="#57606a" stroke-width="1.6"/>
+<path d="M362 592 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M556 592 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M750 592 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M944 592 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1138 592 V618" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="653" y="607" class="lbl" text-anchor="middle">loads (gen/adapters/)</text>
+<path d="M250 697 H268" fill="none" stroke="#57606a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="270" y="620" width="184" height="146" rx="10" fill="#e9f7ef" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="284" y="644" class="t" text-anchor="start">sd15</text>
+<rect x="284" y="654" width="69.6" height="19" rx="9.5" fill="#1a7f37"/>
+<text x="318.8" y="667.5" class="badge" text-anchor="middle">laptop OK</text>
+<text x="284" y="692" class="b" text-anchor="start">Stable Diffusion 1.5</text>
+<text x="284" y="708" class="b" text-anchor="start">Diffusers on PyTorch</text>
+<text x="284" y="724" class="b" text-anchor="start">text2img · img2img</text>
+<text x="284" y="740" class="b" text-anchor="start">runtime: directml | torch</text>
+<text x="284" y="756" class="m" text-anchor="start">Hugging Face cache</text>
+<rect x="464" y="620" width="184" height="146" rx="10" fill="#e9f7ef" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="478" y="644" class="t" text-anchor="start">sd15-onnx</text>
+<rect x="478" y="654" width="69.6" height="19" rx="9.5" fill="#1a7f37"/>
+<text x="512.8" y="667.5" class="badge" text-anchor="middle">laptop OK</text>
+<text x="478" y="692" class="b" text-anchor="start">SD 1.5 exported to ONNX</text>
+<text x="478" y="708" class="b" text-anchor="start">ONNX Runtime provider</text>
+<text x="478" y="724" class="b" text-anchor="start">text2img · img2img</text>
+<text x="478" y="740" class="b" text-anchor="start">runtime: directml | torch</text>
+<text x="478" y="756" class="m" text-anchor="start">C:/models/sd15-ort-…</text>
+<rect x="658" y="620" width="184" height="146" rx="10" fill="#e9f7ef" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="672" y="644" class="t" text-anchor="start">ms-t2v</text>
+<rect x="672" y="654" width="69.6" height="19" rx="9.5" fill="#1a7f37"/>
+<text x="706.8" y="667.5" class="badge" text-anchor="middle">laptop OK</text>
+<text x="672" y="692" class="b" text-anchor="start">ModelScope 1.7B video</text>
+<text x="672" y="708" class="b" text-anchor="start">TextToVideoSDPipeline</text>
+<text x="672" y="724" class="b" text-anchor="start">text2video</text>
+<text x="672" y="740" class="b" text-anchor="start">runtime: directml | torch</text>
+<text x="672" y="756" class="m" text-anchor="start">Hugging Face cache</text>
+<rect x="852" y="620" width="184" height="146" rx="10" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+<text x="866" y="644" class="t" text-anchor="start">qwen-image-2.1</text>
+<rect x="866" y="654" width="76.0" height="19" rx="9.5" fill="#bc4c00"/>
+<text x="904.0" y="667.5" class="badge" text-anchor="middle">cloud-only</text>
+<text x="866" y="692" class="b" text-anchor="start">QwenImage21Pipeline</text>
+<text x="866" y="708" class="b" text-anchor="start">diffusers from source</text>
+<text x="866" y="724" class="b" text-anchor="start">text2img · img2img (edit)</text>
+<text x="866" y="740" class="b" text-anchor="start">runtime: qwen</text>
+<text x="866" y="756" class="m" text-anchor="start">models/Qwen-Image-2.1</text>
+<rect x="1046" y="620" width="184" height="146" rx="10" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+<text x="1060" y="644" class="t" text-anchor="start">ltx-2.5</text>
+<rect x="1060" y="654" width="76.0" height="19" rx="9.5" fill="#bc4c00"/>
+<text x="1098.0" y="667.5" class="badge" text-anchor="middle">cloud-only</text>
+<text x="1060" y="692" class="b" text-anchor="start">python -m ltx_pipelines</text>
+<text x="1060" y="708" class="b" text-anchor="start">  .distilled (video+audio)</text>
+<text x="1060" y="724" class="b" text-anchor="start">text2video · image2video</text>
+<text x="1060" y="740" class="b" text-anchor="start">runtime: ltx</text>
+<text x="1060" y="756" class="m" text-anchor="start">models/ltx-2.5</text>
+<path d="M750 766 V800" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="270" y="802" width="960" height="50" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+<text x="750.0" y="826" class="t" text-anchor="middle">Artifact: output.png or output.mp4</text>
+<text x="750" y="843" class="b" text-anchor="middle">written to DIR by the worker, then moved (local) or downloaded (SSH) to your --output only if the job succeeds</text>
+<rect x="40" y="798" width="14" height="14" rx="3" fill="#e9f7ef" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="62" y="810" class="b" text-anchor="start">fits the laptop GPU</text>
+<rect x="40" y="820" width="14" height="14" rx="3" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+<text x="62" y="832" class="b" text-anchor="start">cloud-only by default</text>
+<path d="M40 849 H70" stroke="#57606a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="78" y="853" class="b" text-anchor="start">direct, in-process</text>
+</svg>

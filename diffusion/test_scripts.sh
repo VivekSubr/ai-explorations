@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-PYTHON_BIN="${PYTHON_BIN:-.venv-win/Scripts/python.exe}"
+PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
 OUT_DIR="${OUT_DIR:-test-output}"
 MODEL="${MODEL:-imagepipeline/EpiCRealism-Natural-Sin}"
 VARIANT="${VARIANT:-fp16}"

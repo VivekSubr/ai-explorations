@@ -2,3 +2,5 @@ build/
 CMakeUserPresets.json
 .qt/
 aqtinstall.log
+*.svg
+*.png

@@ -1,12 +1,16 @@
 .venv/
 .venv-win/
+.venv-qwen/
 __pycache__/
 .pytest_cache/
 
-output.png
-out.png
+*.png
 video/output.mp4
 test-output/
+
+/models/*
+!/models/Makefile
+!/models/*.md
 
 .env
 .env.*

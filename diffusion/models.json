@@ -1,0 +1,102 @@
+{
+  "runtimes": {
+    "directml": {
+      "python": ".venv/bin/python",
+      "description": "WSL Python 3.12 with torch-directml on the AMD laptop GPU (/dev/dxg)",
+      "setup": "make setup",
+      "requires": ["torch_directml", "diffusers"]
+    },
+    "torch": {
+      "python": ".venv/bin/python",
+      "description": "Linux Python with PyTorch for CUDA or ROCm and diffusers 0.31",
+      "setup": "see cloud/e2e/README.md",
+      "requires": ["torch", "diffusers"]
+    },
+    "qwen": {
+      "python": ".venv-qwen/bin/python",
+      "description": "Linux CUDA PyTorch with diffusers from source and transformers>=5.17",
+      "setup": "make setup-qwen",
+      "requires": ["torch", "diffusers"]
+    },
+    "ltx": {
+      "python": "models/LTX-2/.venv/bin/python",
+      "description": "Lightricks LTX-2 uv workspace with ltx-pipelines (natten extra on Linux CUDA)",
+      "setup": "make setup-ltx",
+      "requires": ["ltx_pipelines"]
+    }
+  },
+  "default_models": {
+    "text2img": "sd15",
+    "img2img": "sd15",
+    "text2video": "ms-t2v",
+    "image2video": "ltx-2.5"
+  },
+  "models": {
+    "sd15": {
+      "adapter": "sd15",
+      "source": "imagepipeline/EpiCRealism-Natural-Sin",
+      "tasks": ["text2img", "img2img"],
+      "runtimes": ["directml", "torch"],
+      "options": {"variant": "fp16"},
+      "defaults": {
+        "text2img": {"steps": 25, "cfg": 7.5, "width": 512, "height": 512},
+        "img2img": {"steps": 25, "cfg": 7.5, "strength": 0.6, "size": 512}
+      },
+      "notes": "Stable Diffusion 1.5 photoreal checkpoint; fits the laptop GPU"
+    },
+    "sd15-onnx": {
+      "adapter": "sd15_onnx",
+      "source": "C:/models/sd15-ort-text2img",
+      "tasks": ["text2img", "img2img"],
+      "runtimes": ["directml", "torch"],
+      "defaults": {
+        "text2img": {"steps": 25, "cfg": 7.5, "width": 512, "height": 512},
+        "img2img": {"steps": 25, "cfg": 7.5, "strength": 0.6, "size": 512}
+      },
+      "notes": "Exported ONNX Runtime pipeline; pass --source for another export"
+    },
+    "ms-t2v": {
+      "adapter": "ms_t2v",
+      "source": "damo-vilab/text-to-video-ms-1.7b",
+      "tasks": ["text2video"],
+      "runtimes": ["directml", "torch"],
+      "defaults": {
+        "text2video": {"frames": 16, "steps": 20, "fps": 8, "cfg": 7.5, "width": 256, "height": 256}
+      },
+      "notes": "ModelScope 1.7B text-to-video; small and silent"
+    },
+    "qwen-image-2.1": {
+      "adapter": "qwen_image",
+      "source": "models/Qwen-Image-2.1",
+      "hf_id": "Qwen/Qwen-Image-2.1",
+      "tasks": ["text2img", "img2img"],
+      "runtimes": ["qwen"],
+      "cloud_only": true,
+      "options": {"dtype": "bfloat16"},
+      "defaults": {
+        "text2img": {"steps": 40, "width": 2048, "height": 2048},
+        "img2img": {"steps": 40}
+      },
+      "notes": "about 31 GiB of bf16 weights; needs a large CUDA GPU or --set cpu_offload=true"
+    },
+    "ltx-2.5": {
+      "adapter": "ltx",
+      "source": "models/ltx-2.5",
+      "tasks": ["text2video", "image2video"],
+      "runtimes": ["ltx"],
+      "cloud_only": true,
+      "files": {
+        "transformer": "diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors",
+        "text_encoder": "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
+        "video_vae": "vae/ltx-2.5-video-vae-bf16.safetensors",
+        "audio_vae": "vae/ltx-2.5-audio-vae-bf16.safetensors",
+        "spatial_upsampler": "latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+      },
+      "defaults": {
+        "text2video": {"frames": 121, "fps": 24},
+        "image2video": {"frames": 121, "fps": 24, "strength": 1.0}
+      },
+      "notes": "22B distilled video+audio model; the bf16 transformer alone is about 42 GB"
+    }
+  }
+}
